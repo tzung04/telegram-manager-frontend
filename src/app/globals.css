@@ -24,3 +24,14 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer base {
+  html, body {
+    /* Ép trình duyệt render font sắc nét hơn (quan trọng cho MacOS) */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* Ngăn trình duyệt tự động điều chỉnh kích thước text gây mờ */
+    text-rendering: optimizeLegibility;
+  }
+}
