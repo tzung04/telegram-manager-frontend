@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import { useGroups } from '@/hooks/useGroups';
 import { ChatListItem } from '@/types';
 import { X, Users, Settings, UserPlus, UserMinus, LogOut, Trash2, Edit } from 'lucide-react';
 import { BulkAddMembersDialog } from './BulkAddMembersDialog';
+import { EditGroupDialog } from './EditGroupDialog';
 
 interface GroupDetailModalProps {
   isOpen: boolean;
@@ -26,12 +28,31 @@ export function GroupDetailModal({
 }: GroupDetailModalProps) {
   const [activeTab, setActiveTab] = useState<'members' | 'settings'>('members');
   const [showBulkAdd, setShowBulkAdd] = useState(false);
+  const [showEditDialog, setShowEditDialog] = useState(false);
+
+  const { updateTitle, updateDescription } = useGroups(accountID);
 
   if (!isOpen || !group.detail) return null;
 
   const { chat, chatType } = group.detail;
   const members = group.members?.members || [];
   const memberCount = group.members?.total_count || 0;
+
+  // Get current description (if available)
+  const currentDescription = (chat as any).description || '';
+
+  const handleUpdateGroup = async (title: string, description?: string) => {
+    // Update title
+    await updateTitle(group.chatId, title);
+
+    // Update description (supergroup only)
+    if (chatType === 'chatTypeSupergroup' && description !== undefined) {
+      await updateDescription(group.chatId, description);
+    }
+
+    // Refresh data
+    onUpdate();
+  };
 
   return (
     <>
@@ -91,7 +112,7 @@ export function GroupDetailModal({
                 <div className="flex gap-3">
                   <button
                     onClick={() => setShowBulkAdd(true)}
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
                   >
                     <UserPlus className="w-4 h-4" />
                     Add Members
@@ -155,19 +176,36 @@ export function GroupDetailModal({
                       <span className="text-gray-600">Members:</span>
                       <span className="text-gray-900">{memberCount}</span>
                     </div>
+                    {currentDescription && (
+                      <div className="pt-2 border-t border-gray-200">
+                        <span className="text-gray-600 block mb-1">Description:</span>
+                        <p className="text-gray-900 text-sm">{currentDescription}</p>
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 {/* Actions */}
                 <div className="space-y-2">
-                  <button className="w-full flex items-center gap-3 px-4 py-3 text-left border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                  {/* Edit Group Name/Description */}
+                  <button
+                    onClick={() => setShowEditDialog(true)}
+                    className="w-full flex items-center gap-3 px-4 py-3 text-left border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
                     <Edit className="w-5 h-5 text-gray-600" />
                     <div>
-                      <div className="font-medium text-gray-900">Edit Group Name</div>
-                      <div className="text-sm text-gray-500">Change the group title</div>
+                      <div className="font-medium text-gray-900">
+                        Edit Group {chatType === 'chatTypeSupergroup' ? 'Info' : 'Name'}
+                      </div>
+                      <div className="text-sm text-gray-500">
+                        {chatType === 'chatTypeSupergroup'
+                          ? 'Change the group name and description'
+                          : 'Change the group name'}
+                      </div>
                     </div>
                   </button>
 
+                  {/* Leave Group */}
                   <button
                     onClick={onLeave}
                     className="w-full flex items-center gap-3 px-4 py-3 text-left border border-yellow-300 rounded-lg hover:bg-yellow-50 transition-colors"
@@ -179,6 +217,7 @@ export function GroupDetailModal({
                     </div>
                   </button>
 
+                  {/* Delete Group */}
                   <button
                     onClick={onDelete}
                     className="w-full flex items-center gap-3 px-4 py-3 text-left border border-red-300 rounded-lg hover:bg-red-50 transition-colors"
@@ -218,6 +257,18 @@ export function GroupDetailModal({
           setShowBulkAdd(false);
           onUpdate();
         }}
+      />
+
+      {/* Edit Group Dialog */}
+      <EditGroupDialog
+        isOpen={showEditDialog}
+        onClose={() => setShowEditDialog(false)}
+        chatId={group.chatId}
+        chatType={chatType}
+        currentTitle={chat.title}
+        currentDescription={currentDescription}
+        accountID={accountID}
+        onUpdate={handleUpdateGroup}
       />
     </>
   );
