@@ -92,15 +92,19 @@ export default function ContactsPage() {
           <button
             onClick={fetchContacts}
             disabled={isLoading}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className={`flex items-center gap-2 px-4 py-2 border rounded-lg font-medium transition-all ${
+              isLoading
+                ? 'border-blue-400 bg-blue-50 text-blue-700 cursor-wait'
+                : 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
+            }`}
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
+            {isLoading ? 'Refreshing...' : 'Refresh'}
           </button>
 
           <button
             onClick={() => setShowImportDialog(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
           >
             <Upload className="w-4 h-4" />
             Import Contacts
@@ -118,16 +122,24 @@ export default function ContactsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name, username, or phone..."
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
           </div>
+          
           <button
             type="submit"
             disabled={isSearching || !searchQuery.trim()}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            className={`px-6 py-2 rounded-lg font-medium transition-all ${
+              isSearching
+                ? 'bg-blue-400 text-white cursor-wait'
+                : !searchQuery.trim()
+                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                : 'bg-blue-600 text-white hover:bg-blue-700'
+            }`}
           >
             {isSearching ? 'Searching...' : 'Search'}
           </button>
+          
           {searchResults.length > 0 && (
             <button
               type="button"
@@ -135,7 +147,7 @@ export default function ContactsPage() {
                 setSearchQuery('');
                 setSearchResults([]);
               }}
-              className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 hover:border-gray-400 transition-colors"
             >
               Clear
             </button>

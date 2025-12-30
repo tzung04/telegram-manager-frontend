@@ -9,6 +9,16 @@ import {
   ChatPermissions,
 } from '@/types';
 
+// Lấy settings từ localStorage
+const getDelay = () => {
+  try {
+    const settings = JSON.parse(localStorage.getItem('telegram-manager-settings') || '{}');
+    return settings.bulkAddDelay || 1000;
+  } catch {
+    return 1000;
+  }
+};
+
 export const groupService = {
   /**
    * Lấy tất cả chats với details và members
@@ -113,8 +123,7 @@ export const groupService = {
         }
       }
       
-      // Delay between requests (200ms for basic groups, 100ms for super)
-      const delay = chatType === 'chatTypeBasicGroup' ? 2000 : 1000;
+      const delay = getDelay();
       if (i < userIds.length - 1) {
         await new Promise(resolve => setTimeout(resolve, delay));
       }
@@ -122,6 +131,7 @@ export const groupService = {
 
     return results;
   },
+  
 
   /**
    * Xóa thành viên khỏi nhóm

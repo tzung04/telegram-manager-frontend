@@ -85,15 +85,19 @@ export default function GroupsPage() {
           <button
             onClick={fetchGroups}
             disabled={isLoading}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className={`flex items-center gap-2 px-4 py-2 border rounded-lg font-medium transition-all ${
+              isLoading
+                ? 'border-blue-400 bg-blue-50 text-blue-700 cursor-wait'
+                : 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
+            }`}
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
+            {isLoading ? 'Refreshing...' : 'Refresh'}
           </button>
 
           <button
             onClick={() => setShowCreateDialog(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
             Create Group

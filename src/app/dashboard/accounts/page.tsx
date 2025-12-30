@@ -60,15 +60,19 @@ export default function AccountsPage() {
           <button
             onClick={handleRefresh}
             disabled={isRefreshing}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className={`flex items-center gap-2 px-4 py-2 border rounded-lg font-medium transition-all ${
+              isRefreshing
+                ? 'border-blue-400 bg-blue-50 text-blue-700 cursor-wait'
+                : 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
+            }`}
           >
             <RefreshCw className={`w-4 h-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-            Refresh
+            {isRefreshing ? 'Refreshing...' : 'Refresh'}
           </button>
 
           <button
             onClick={() => setShowAuthDialog(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
             Add Account
@@ -111,7 +115,7 @@ export default function AccountsPage() {
             </p>
             <button
               onClick={() => setShowAuthDialog(true)}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors"
             >
               <Plus className="w-5 h-5" />
               Add Your First Account
@@ -138,7 +142,7 @@ export default function AccountsPage() {
         <ul className="text-sm text-blue-800 space-y-2">
           <li>• You can manage multiple Telegram accounts from one dashboard</li>
           <li>• Click on an account card to make it active</li>
-          <li>• Connected accounts can access groups, contacts, and send messages</li>
+          <li>• Connected accounts can access your groups and your contacts</li>
           <li>• Disconnected accounts need re-authentication to work</li>
         </ul>
       </div>

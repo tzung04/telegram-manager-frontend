@@ -67,16 +67,24 @@ export default function LogsPage() {
           <button
             onClick={handleRefresh}
             disabled={isLoading}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className={`flex items-center gap-2 px-4 py-2 border rounded-lg font-medium transition-all ${
+              isLoading
+                ? 'border-blue-400 bg-blue-50 text-blue-700 cursor-wait'
+                : 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
+            }`}
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            Refresh
+            {isLoading ? 'Refreshing...' : 'Refresh'}
           </button>
 
           <button
             onClick={exportLogs}
             disabled={logs.length === 0}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50"
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
+              logs.length === 0
+                ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                : 'bg-blue-600 text-white hover:bg-blue-700'
+            }`}
           >
             <Download className="w-4 h-4" />
             Export CSV
@@ -130,7 +138,11 @@ export default function LogsPage() {
             <button
               onClick={() => handlePageChange(pagination.page - 1)}
               disabled={pagination.page === 1 || isLoading}
-              className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className={`flex items-center gap-2 px-4 py-2 border rounded-lg font-medium transition-all ${
+                pagination.page === 1 || isLoading
+                  ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed'
+                  : 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
+              }`}
             >
               <ChevronLeft className="w-4 h-4" />
               Previous
@@ -146,10 +158,12 @@ export default function LogsPage() {
                     key={pageNum}
                     onClick={() => handlePageChange(pageNum)}
                     disabled={isLoading}
-                    className={`px-4 py-2 rounded-lg transition-colors ${
+                    className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                       pageNum === pagination.page
                         ? 'bg-blue-600 text-white'
-                        : 'border border-gray-300 hover:bg-gray-50'
+                        : isLoading
+                        ? 'border border-gray-200 bg-gray-50 text-gray-400 cursor-wait'
+                        : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
                     }`}
                   >
                     {pageNum}
@@ -161,7 +175,11 @@ export default function LogsPage() {
             <button
               onClick={() => handlePageChange(pagination.page + 1)}
               disabled={pagination.page === pagination.totalPages || isLoading}
-              className="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className={`flex items-center gap-2 px-4 py-2 border rounded-lg font-medium transition-all ${
+                pagination.page === pagination.totalPages || isLoading
+                  ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed'
+                  : 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
+              }`}
             >
               Next
               <ChevronRight className="w-4 h-4" />

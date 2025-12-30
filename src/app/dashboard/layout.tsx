@@ -33,7 +33,6 @@ export default function DashboardLayout({
     );
   }
 
-  // Don't render if not authenticated
   if (!user) {
     return null;
   }
